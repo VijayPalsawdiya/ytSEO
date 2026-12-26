@@ -20,7 +20,7 @@ A private, local-first React + Vite + TypeScript + Tailwind CSS dashboard. No cu
 1. Create your own Google Cloud project at https://console.cloud.google.com/.
 2. In APIs & Services > Library, enable **YouTube Data API v3**.
 3. Create an API key in APIs & Services > Credentials. Add API restrictions for YouTube Data API v3 and a website restriction for localhost where supported (e.g. http://localhost:5173/* and http://127.0.0.1:5173/* if needed).
-4. In ytSEO > Settings, enter the key. It stays in memory until reload. Alternatively, copy .env.example to .env.local and fill in VITE_YOUTUBE_API_KEY, then restart Vite. Browser-side values are visible to anyone with access to the local app and build.
+4. In ytSEO > Settings, enter the key. It is saved in this browser; clear the field to remove it. Alternatively, copy .env.example to .env.local and fill in VITE_YOUTUBE_API_KEY, then restart Vite. Browser-side values are visible to anyone with access to the local app and build.
 5. In Keyword explorer, search a query. In Competitor research, enter an @handle, channel URL or UC channel ID. Trending loads the official videos.list mostPopular chart for the region/category. An unsupported chart produces a real API error.
 
 The Google Cloud console is authoritative for your project's current quotas. Search calls are relatively quota-expensive. Repeated identical public requests use the IndexedDB cache for up to 15 minutes. Refresh explicitly bypasses the cache. No search volume or viral probability is fabricated.
@@ -35,8 +35,8 @@ The Google Cloud console is authoritative for your project's current quotas. Sea
    - https://www.googleapis.com/auth/youtube.readonly
    - https://www.googleapis.com/auth/yt-analytics.readonly
 5. Paste the client ID (ending in .apps.googleusercontent.com) in Settings, select Log in with Google, and choose your authorized account. Allow the requested read-only permissions. If the popup is blocked, allow popups for localhost and retry.
-6. In My channel, select a date range and load the daily report. Recent reports may lag. Tokens are held in memory and expire; log in again after expiry or a page reload. Log out revokes the current token and clears the session. You can also revoke access in https://myaccount.google.com/permissions.
-7. The user must own or manage the selected YouTube channel; a Google sign-in alone does not guarantee channel access. No OAuth user data is written to persistent storage by this application.
+6. In My channel, select a date range and load the daily report. Recent reports may lag. The login is saved in this browser, survives a reload and expires after about 1 hour; log in again after that. Log out revokes the current token and clears the session. You can also revoke access in https://myaccount.google.com/permissions.
+7. The user must own or manage the selected YouTube channel; a Google sign-in alone does not guarantee channel access. The access token, your name and photo URL are kept in localStorage until logout or expiry; analytics data is not stored.
 
 ## What works
 - Overview: links, current local draft score, setup status, keyword entry.
@@ -51,7 +51,7 @@ The Google Cloud console is authoritative for your project's current quotas. Sea
 ## Privacy and limitations
 - No external backend, telemetry, paid AI or public hosting. Google API requests and Google login use Google's infrastructure. YouTube thumbnails are loaded from their returned URLs.
 - Public API cache uses IndexedDB with a 15-minute TTL, purged when the application starts and periodically while running. Clear it in Settings whenever desired (also before removing the app); browser storage remains on disk when the app is closed. Private analytics is not persistently cached.
-- Browser localStorage contains the display name, OAuth client ID, region, and user-written draft. Neither access token nor manually entered API key is stored there. Local browser/storage access is not multi-user authentication.
+- Browser localStorage contains the display name, OAuth client ID, region, and user-written draft. It also contains the API key and, while logged in, the short-lived access token with your name and photo URL. Avoid shared computers. Local browser/storage access is not multi-user authentication.
 - Suggestions are offline templates designed for gaming content (not an LLM). Review every output for accuracy; use only relevant hashtags and avoid spam.
 - No purported official SEO score, exact keyword volume, competition estimates, CTR prediction, or automated video modifications. API credentials are required for actual Google integration and must be supplied by the owner.
 - The local checklist's suggested lengths are heuristics, not YouTube ranking factors. YouTube tags character counting can differ from the approximate local count.
