@@ -31,10 +31,11 @@ The Google Cloud console is authoritative for your project's current quotas. Sea
 2. In Google Auth Platform, configure Branding, Audience (External if required), and Data Access. For personal testing, keep the app in Testing and add only your own Google account under Test users.
 3. Create an OAuth client of type **Web application**, with **Authorized JavaScript origins** set to `http://localhost:5173` (add `http://127.0.0.1:5173` only if you actually open that origin). No redirect URI or client secret is required for this Google Identity Services token flow.
 4. Add these requested scopes in Data Access:
+   - https://www.googleapis.com/auth/userinfo.profile (shows your name and photo after login)
    - https://www.googleapis.com/auth/youtube.readonly
    - https://www.googleapis.com/auth/yt-analytics.readonly
-5. Paste the client ID (ending in .apps.googleusercontent.com) in Settings, select Connect Google, and choose your authorized account. Allow the requested read-only permissions. If the popup is blocked, allow popups for localhost and retry.
-6. In My channel, select a date range and load the daily report. Recent reports may lag. Tokens are held in memory and expire; reconnect after expiry. Disconnect revokes the current token and clears the session. You can also revoke access in https://myaccount.google.com/permissions.
+5. Paste the client ID (ending in .apps.googleusercontent.com) in Settings, select Log in with Google, and choose your authorized account. Allow the requested read-only permissions. If the popup is blocked, allow popups for localhost and retry.
+6. In My channel, select a date range and load the daily report. Recent reports may lag. Tokens are held in memory and expire; log in again after expiry or a page reload. Log out revokes the current token and clears the session. You can also revoke access in https://myaccount.google.com/permissions.
 7. The user must own or manage the selected YouTube channel; a Google sign-in alone does not guarantee channel access. No OAuth user data is written to persistent storage by this application.
 
 ## What works
@@ -45,7 +46,7 @@ The Google Cloud console is authoritative for your project's current quotas. Sea
 - Content studio: deterministic offline templates, three title options, editable description, comma-separated tags, lowercase hashtags, copy, and draft transfer.
 - SEO checker: six transparent weighted checks on manually entered text, with local persistence. This is not YouTube ranking, and it never derives a score from API data.
 - My channel: owner channel metadata, date-range daily analytics table and views chart through read-only OAuth.
-- Settings: credentials, channel display name, region, clear cache/draft, connect/disconnect.
+- Settings: credentials, channel display name, region, clear cache/draft, log in/log out.
 
 ## Privacy and limitations
 - No external backend, telemetry, paid AI or public hosting. Google API requests and Google login use Google's infrastructure. YouTube thumbnails are loaded from their returned URLs.
