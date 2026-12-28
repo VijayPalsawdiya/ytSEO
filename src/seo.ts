@@ -16,20 +16,4 @@ export function audit(d:Draft){
   ];
   return {score:checks.reduce((n,c)=>n+(c.ok?c.points:0),0),checks};
 }
-const titleCase=(s:string)=>s.replace(/(^|\s)[a-z]/g,x=>x.toUpperCase());
-const hash=(s:string)=>'#'+s.toLowerCase().replace(/[^\p{L}\p{N}_]/gu,'');
-export function generate(topic:string,keyword:string,format:Draft['format'],channel:string,chapter:string,part:string){
-  topic=topic.trim(); keyword=keyword.trim()||topic; channel=channel.trim();
-  const subject=titleCase(keyword), detail=titleCase(topic);
-  const head=normalize(topic).includes(normalize(keyword))?detail:subject+' – '+detail;
-  const prefix=format==='long'&&chapter.trim()&&part.trim()?subject+' Chapter '+chapter.trim()+' Part '+part.trim()+' – ': '';
-  const fit=(s:string)=>s.length>100?s.slice(0,97).trimEnd()+'…':s;
-  const titles=(format==='short'?[head+' 😂 | #shorts',head+' – Watch What Happens!',head+' 🔥']:prefix?[prefix+detail+' 🔥 | No Commentary',prefix+detail+' | Gameplay',prefix+detail+' | Walkthrough']: [head+' 🔥 | No Commentary',head+' | Gameplay Walkthrough',head+' | Full Gameplay']).map(fit);
-  const descriptor=format==='short'?'short clip':'gameplay walkthrough';
-  const description=keyword+' – '+topic+'.\n\nWatch this '+descriptor+' and share your favorite moment in the comments. If you enjoy this video, like and subscribe'+(channel?' to '+channel:'')+' for more.'+(format==='long'?'\n\nExplore the channel for more walkthroughs and episodes.':'');
-  const tags=[keyword,topic,keyword+' gameplay',keyword+' moments',keyword+(format==='short'?' shorts':' walkthrough'),format==='short'?'gaming shorts':'no commentary',...(channel?[channel]:[])].filter(Boolean);
-  const unique=[...new Set(tags.map(t=>t.toLowerCase()))];
-  const hashtags=[...new Set([hash(keyword),hash(topic),hash(keyword+' gameplay'),format==='short'?'#shorts':'#gameplay', '#gaming',...(channel?[hash(channel)]:[])])].filter(x=>x.length>1);
-  return {titles,description,tags:unique.join(', ').slice(0,500),hashtags:hashtags.join(' ')};
-}
 export function keywordIdeas(seed:string){return [...new Set([seed,seed+' gameplay',seed+' funny moments',seed+' walkthrough',seed+' shorts',seed+' tips',seed+' highlights',seed+' guide',seed+' no commentary',seed+' best moments'].map(x=>x.trim()))];}

@@ -21,7 +21,7 @@ A local-first React + Vite + TypeScript + Tailwind CSS dashboard. No custom back
 2. In APIs & Services > Library, enable **YouTube Data API v3**.
 3. Create an API key in APIs & Services > Credentials. Add API restrictions for YouTube Data API v3 and a website restriction for localhost where supported (e.g. http://localhost:5173/* and http://127.0.0.1:5173/* if needed).
 4. In ytSEO > Settings, enter the key. It is saved in this browser; clear the field to remove it. Alternatively, copy .env.example to .env.local and fill in VITE_YOUTUBE_API_KEY, then restart Vite. The environment API key is only used in development. Production requires entering the key in Settings; browser-side credentials are visible to someone with local browser access.
-5. In Keyword explorer, search a query. In Competitor research, enter an @handle, channel URL or UC channel ID. Trending loads the official videos.list mostPopular chart for the region/category. An unsupported chart produces a real API error.
+5. In Keyword explorer, search a query. In Competitors, enter an @handle, channel URL or UC channel ID. Trending loads the official videos.list mostPopular chart for the region/category. An unsupported chart produces a real API error.
 
 The Google Cloud console is authoritative for your project's current quotas. The current default quota is a separate 100 search.list calls/day and 10,000 units/day for other endpoints; check your project quota. Repeated identical public requests use the IndexedDB cache for up to 15 minutes. Refresh explicitly bypasses the cache. No search volume or viral probability is fabricated.
 
@@ -40,13 +40,17 @@ The Google Cloud console is authoritative for your project's current quotas. The
 
 ## What works
 - Overview: links, current local draft score, setup status, keyword entry.
-- Keyword explorer: offline text variations and real public search results via search.list + videos.list. Select region and sorting; copy or transfer suggested seed keywords to Content studio.
-- Competitor research: official channel counts, recent uploads, video statistics and returned tags/descriptions.
+- Keyword explorer: offline text variations, saved keywords and history, and real public search results with date, category and duration filters.
+- Competitors: official public channel counts and recent uploads, plus a saved watchlist with private notes. Statistics refresh on demand only.
 - Trending videos: public regional/category mostPopular chart, not a prediction.
-- Content studio: deterministic offline templates, three title options, editable description, comma-separated tags, lowercase hashtags, copy, and draft transfer.
-- SEO checker: six transparent weighted checks on manually entered text, with local persistence. This is not YouTube ranking, and it never derives a score from API data.
-- My channel: owner channel metadata, date-range daily analytics table and views chart through read-only OAuth.
-- Settings: credentials, channel display name, region, clear cache/draft, log in/log out.
+- Content studio: titles, descriptions, tags and hashtags from a local browser model or offline templates; a second tab writes hooks, scripts, title rewrites and comment replies.
+- SEO checker: six transparent weighted checks on your own text, one-click optimization and saved drafts. This is not a YouTube ranking score.
+- Thumbnail editor: local image import, crop/zoom, text, shade and PNG/JPEG export.
+- Content calendar: local plans, ICS export and a time-zone converter. It does not schedule uploads.
+- My channel: channel details and official Analytics reports (totals, daily, content type, top videos, subscribers, countries, retention, search terms) with CSV export.
+- Monetization: progress towards both YouTube Partner Program tiers. Only subscribers sync automatically.
+- Video editor: edit title, description and tags, and reply to comments, on your own videos. Needs the separate `https://www.googleapis.com/auth/youtube.force-ssl` permission, requested only when you enable write access.
+- Settings: credentials, preferences, API quota estimate, cache, and backup/restore.
 
 ## Privacy and limitations
 - No custom backend, telemetry or paid AI required. GitHub Pages is public hosting; only Google-authorized account data is protected. Google API requests and Google login use Google's infrastructure. YouTube thumbnails are loaded from their returned URLs.
@@ -71,15 +75,9 @@ src/*.test.ts    Unit tests
 ## V2 baseline
 This archive is based on your uploaded modified project. Keep your existing repository and credentials; merge/copy these source, package and config files into it. Do not overwrite your current ignored .env files. They are intentionally absent here, as are .git, dist and node_modules.
 
-- Advanced reports: official channel totals, daily data, content type (creatorContentType, not guessed), top videos, views and subscriber gains/losses by video, audience countries, retention by video ID and YouTube search terms. Each report uses a separate official query, with report-specific metrics and CSV export. Missing or privacy-suppressed data is not filled with invented values. The subscriber report does not calculate an unofficial conversion ratio.
-- Monetization: manually enter eligible Earn-tab subscribers, watch hours, Shorts views and uploads. Both entry tiers are shown; official channel subscriber count can be fetched separately. Eligibility is not guaranteed.
-- Competitor watchlist: user-entered notes and channel IDs saved locally; current official metadata refreshed manually. No background polling.
-- Keywords: saved keywords/history, publication window, category and duration filters. Duration filter is not a Shorts classifier.
-- Browser AI: WebLLM 0.2.89 is lazy-loaded on explicit Generate. Model files download from the library's configured model hosts and may consume substantial bandwidth/storage, with compatible WebGPU required. Inference is local; manually typed topic and instructions are the only prompt data. Small models may generate weak text. Existing offline templates remain available. Unload releases model memory; browser model caches can be managed in browser site settings.
-- Thumbnail editor: local image import, cover/zoom, text, shade, placement, landscape/portrait canvas and PNG export.
-- Calendar: saved local plans with edit/delete, status filter and transfer to original Content Studio. It does not actually schedule uploads.
-- Upload time converter: date-aware IANA time zones, including DST gaps and ambiguity. Not a viewer-online forecast.
-- Quota monitor: estimated network attempts by separate search/other/Analytics buckets, Pacific-day reset; not actual Google Cloud quota.
+- Each analytics report uses a separate official query. Missing or privacy-suppressed data is not filled with invented values.
+- Browser AI: WebLLM 0.2.89 is lazy-loaded on explicit Generate. Model files download from the library's configured model hosts and may use substantial bandwidth/storage, and need compatible WebGPU. Inference is local. Unload releases model memory; browser model caches can be managed in browser site settings.
+- Quota estimate: network attempts by separate buckets with a Pacific-day reset; not actual Google Cloud quota.
 - New planning records are stored under ytseo:v2:* localStorage keys (existing IndexedDB cache unchanged). To delete all local data, clear the site's data using browser settings; sign out/revoke first to disconnect Google. Do not use shared browser profiles.
 - Security: public build does not use the environment API key; enter it in Settings on the deployed site. OAuth client ID is public, never include a client secret. Existing V1 session token is removed and users need to reconnect once; subsequent reloads in the same tab preserve login.
 
@@ -97,4 +95,4 @@ Keep existing GitHub Pages /ytSEO/ base and gh-pages script. Run npm ci and npm 
 See TESTING.md for local checks and outstanding live integrations.
 
 ## V3 cumulative upgrade
-See RELEASES.md for V2.2, V2.3 and V3.0 features, separate write authorization, upload limitations, and migration instructions. No need to install intermediate versions.
+See RELEASES.md for the history of each version, including what V3.1.0 merged and removed. No need to install intermediate versions.

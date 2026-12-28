@@ -1,11 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {audit,emptyDraft,generate,keywordIdeas,splitHashtags} from './seo';
+import {audit,emptyDraft,keywordIdeas,splitHashtags} from './seo';
 import {channelQuery} from './api';
 test('empty draft earns no points',()=>assert.equal(audit(emptyDraft).score,0));
 test('complete draft earns all checklist points',()=>assert.equal(audit({keyword:'GTA 6',title:'GTA 6 – Lucia tries a funny kick',description:'GTA 6 gameplay. '+ 'Review this funny gaming moment with Lucia and Jason. Watch the clip and let me know your favorite part.'.repeat(2),tags:'gta 6, gaming, funny moments',hashtags:'#gta6 #gaming',format:'short'}).score,100));
-test('generator has three bounded titles and lowercase hashtags',()=>{const g=generate('Lucia misses a kick','GTA 6','short','VI STREET GAMER','','');assert.equal(g.titles.length,3);assert.ok(g.titles.every(x=>x.length<=100));assert.equal(g.hashtags,g.hashtags.toLowerCase());assert.ok(g.description.includes('GTA 6'));});
-test('chapter title format',()=>{const g=generate('The End of the Road','GTA 6','long','VI STREET GAMER','5','76');assert.equal(g.titles[0],'GTA 6 Chapter 5 Part 76 – The End Of The Road 🔥 | No Commentary')});
 test('keyword variants are non-duplicate',()=>{const k=keywordIdeas('gta 6');assert.equal(k.length,new Set(k).size);assert.ok(k.includes('gta 6 shorts'))});
 test('hashtags normalize and reject invalid tokens',()=>assert.deepEqual(splitHashtags('#GTA6 #gta6 #gaming invalid'),['#gta6','#gaming']));
 test('channel handles and URLs',()=>{assert.deepEqual(channelQuery('@VI-StreetGamer'),{forHandle:'@VI-StreetGamer'});assert.deepEqual(channelQuery('https://www.youtube.com/@VI-StreetGamer/videos'),{forHandle:'@VI-StreetGamer'});assert.throws(()=>channelQuery('https://example.com/@name'))});

@@ -69,3 +69,10 @@ Official API responses and personal creative drafts remain separate. UI does not
 - Optimization preserves the user focus phrase, existing scene and description, deduplicates tags and hashtags, and respects title, description and tag limits. Extremely long or missing focus phrases are left for user review; a 100/100 result is not promised for every draft.
 - A 100/100 score only means the local structural checklist passes, not official YouTube SEO, factual accuracy, ranking, or predicted views. Check AI claims and relevance before publishing.
 - No changes to OAuth, API credentials, local storage, external services or dependencies.
+
+## V3.1.0 — Simplified workspace
+- 20 pages reduced to 12. No saved data is moved or deleted; local storage keys are unchanged.
+- Merged: Competitor research + Watchlist → Competitors; My channel + Advanced reports → My channel; AI content studio + AI creative lab → Content studio; SEO checker + Draft library → SEO checker; Settings + API quota monitor + Backup → Settings; Upload time planner → Content calendar.
+- Channel manager is now Video editor: edit title, description and tags, and reply to comments. Video upload, playlists, scheduling and thumbnail upload to YouTube were removed; use YouTube Studio.
+- Removed the original template-only Content studio (offline templates remain in Content studio), an unused AI parser and HOTFIX.md.
+- Daily reports now chart every day in the range instead of the first 50.

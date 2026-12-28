@@ -40,7 +40,6 @@ export function channelQuery(input:string):Record<string,string>{
 }
 export async function channelLookup(input:string,key:string,force=false){let query:Record<string,string>;try{query=channelQuery(input)}catch(original){let id:string;try{id=videoId(input)}catch{throw original}const v=await request<List<Video>>('videos',{part:'snippet',id},key,undefined,force);if(!v.data.items[0])throw new Error('Video not found');query={id:v.data.items[0].snippet.channelId};}const r=await request<List<Channel>>('channels',{part:'snippet,statistics,contentDetails',...query},key,undefined,force);const channel=r.data.items[0];if(!channel)throw new Error('No channel found. Check the handle or ID.');const uploads=channel.contentDetails?.relatedPlaylists.uploads;if(!uploads)return {...r,data:{channel,videos:[] as Video[]}};const p=await request<List<PlaylistItem>>('playlistItems',{part:'contentDetails',playlistId:uploads,maxResults:'15'},key,undefined,force);const ids=p.data.items.map(x=>x.contentDetails.videoId);const v=ids.length?await request<List<Video>>('videos',{part:videoParts,id:ids.join(',')},key,undefined,force):null;return {data:{channel,videos:ids.map(id=>v?.data.items.find(x=>x.id===id)).filter((x):x is Video=>!!x)},at:Math.min(r.at,p.at,v?.at??Date.now()),cached:r.cached||p.cached||!!v?.cached};}
 export async function myChannels(token:string){const r=await request<List<Channel>>('channels',{part:'snippet,statistics,contentDetails',mine:'true'},'',token);return r.data.items;}
-export async function analytics(token:string,start:string,end:string){const q=new URLSearchParams({ids:'channel==MINE',startDate:start,endDate:end,metrics:'views,estimatedMinutesWatched,subscribersGained,subscribersLost,averageViewDuration',dimensions:'day',sort:'day'});countRequest('analytics');const r=await fetch('https://youtubeanalytics.googleapis.com/v2/reports?'+q,{headers:{Authorization:'Bearer '+token},cache:'no-store'});const data=await r.json();if(!r.ok)throw new Error(data.error?.message||'Analytics request failed');return data as Analytics;}
 export type Profile={name:string;picture?:string};
 export async function userProfile(token:string):Promise<Profile>{const r=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+token},cache:'no-store'});if(!r.ok)throw new Error('Could not load your Google profile ('+r.status+')');const p=await r.json();return {name:p.name||p.given_name||'Google user',picture:p.picture};}
 type TokenResponse={access_token?:string;expires_in?:number;error?:string;error_description?:string;scope?:string};
@@ -59,7 +58,7 @@ export async function analyticsReport(token:string,start:string,end:string,optio
 }
 export async function ownerVideos(token:string,ids:string[]){if(!ids.length)return [];const r=await request<List<Video>>('videos',{part:'snippet',id:ids.slice(0,50).join(',')},'',token);return r.data.items;}
 
-// This scope is requested only by the user from Channel Manager; never during normal sign-in.
+// This scope is requested only by the user from the Video editor; never during normal sign-in.
 export async function authorizeManagement(clientId:string){
  if(!clientId.trim())throw new Error('Enter your Google OAuth client ID in Settings.');
  await loadGoogle();

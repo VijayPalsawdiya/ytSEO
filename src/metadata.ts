@@ -2,7 +2,6 @@ import {splitHashtags,splitTags,type Draft} from './seo';
 
 export type MetadataInput={topic:string;keyword:string;channel:string;format:Draft['format'];instructions:string;chapter?:string;part?:string};
 export type Metadata={titles:string[];description:string;tags:string;hashtags:string;keyword:string;format:Draft['format']};
-export const metadataSchema=JSON.stringify({type:'object',properties:{titles:{type:'array',items:{type:'string'}},description:{type:'string'},tags:{type:'array',items:{type:'string'}},hashtags:{type:'array',items:{type:'string'}}},required:['titles','description','tags','hashtags'],additionalProperties:false});
 const normalize=(s:string)=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const includes=(s:string,k:string)=>!!normalize(k)&&(' '+normalize(s)+' ').includes(' '+normalize(k)+' ');
 const cleanText=(s:string)=>s.replace(/#[\p{L}\p{N}_]+/gu,'').replace(/[\r\n]+/g,' ').replace(/\s+/g,' ').replace(/^[\s|–—]+|[\s|–—]+$/g,'').trim();
@@ -19,24 +18,6 @@ export function metadataPrompt(i:MetadataInput){
 }
 function titleFit(s:string){return s.length<=100?s:s.slice(0,97).trimEnd()+'…'}
 function boundedTags(values:string[]){const out:string[]=[];for(const t of splitTags(values.join(','))){if([...out,t].join(', ').length<=500)out.push(t)}return out.join(', ')}
-function stringArray(v:unknown,name:string):string[]{if(!Array.isArray(v)||!v.every(x=>typeof x==='string'&&x.trim()))throw new Error('Invalid '+name+' list');return v.map(s=>s.trim())}
-export function parseMetadata(raw:string,i:MetadataInput):Metadata{
- let v:unknown;try{v=JSON.parse(raw.trim().replace(/^\x60\x60\x60(?:json)?\s*/i,'').replace(/\s*\x60\x60\x60$/,''))}catch{throw new Error('Model returned incomplete or invalid JSON.')}
- if(!v||typeof v!=='object'||Array.isArray(v))throw new Error('Expected a metadata object.');
- const o=v as Record<string,unknown>,key=focus(i);
- const rawTitles=stringArray(o.titles,'title'),titles=rawTitles.map(cleanText),tags=stringArray(o.tags,'tag'),hashtags=stringArray(o.hashtags,'hashtag');
- const description=typeof o.description==='string'?o.description.trim():'';
- if(rawTitles.some(t=>/[\r\n]/.test(t))||titles.length!==3||new Set(titles.map(normalize)).size!==3||titles.some(t=>t.length<10||t.length>100||!relevant(t,key)))throw new Error('Titles were missing, duplicated, too long or not focused on the keyword.');
- if(description.length<60||description.length>1200||!relevant(description.slice(0,200),key)||/^\s*(?:\d+[.)]|[-*])\s/m.test(description))throw new Error('Description was incomplete, off-topic or contained a list instead of a description.');
- const permittedDigits=new Set((i.topic+' '+key+' '+i.channel+' '+(i.chapter||'')+' '+(i.part||'')+' '+i.instructions).match(/\d+/g)||[]);
- if((titles.join(' ')+' '+description).match(/\d+/g)?.some(n=>!permittedDigits.has(n)))throw new Error('Model introduced numbers not supplied by you.');
- const cleanTags=boundedTags(tags.map(cleanText));
- if(splitTags(cleanTags).length<3||!splitTags(cleanTags).some(t=>relevant(t,key)))throw new Error('Tags were missing or not focused on the keyword.');
- const cleanHashes=splitHashtags(hashtags.join(' ')).slice(0,10);
- const focusCompact=compact(key);
- if(cleanHashes.length<3||!cleanHashes.some(h=>{const word=h.replace(/[_#]/g,'');return word.includes(focusCompact)||word.length>=4&&focusCompact.startsWith(word)}))throw new Error('Hashtags were missing or not focused on the keyword.');
- return {titles,description,tags:cleanTags,hashtags:cleanHashes.join(' '),keyword:key,format:i.format};
-}
 export function templateMetadata(i:MetadataInput):Metadata{
  const key=focus(i),parts=topicParts(i.topic),headline=parts[0]||key,detail=parts.slice(1).filter(p=>normalize(p)!==normalize(key)).join(' – '),scene=detail||headline;
  const head=relevant(headline,key)?headline:key+' – '+headline;
