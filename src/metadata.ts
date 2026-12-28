@@ -38,7 +38,7 @@ export function parseMetadata(raw:string,i:MetadataInput):Metadata{
  return {titles,description,tags:cleanTags,hashtags:cleanHashes.join(' '),keyword:key,format:i.format};
 }
 export function templateMetadata(i:MetadataInput):Metadata{
- const key=focus(i),parts=topicParts(i.topic),headline=parts[0]||key,detail=parts.slice(1).join(' – '),scene=detail||headline;
+ const key=focus(i),parts=topicParts(i.topic),headline=parts[0]||key,detail=parts.slice(1).filter(p=>normalize(p)!==normalize(key)).join(' – '),scene=detail||headline;
  const head=relevant(headline,key)?headline:key+' – '+headline;
  const subject=relevant(scene,key)?scene:key+' – '+scene;
  const prefix=i.format==='long'&&i.chapter?.trim()&&i.part?.trim()?key+' Chapter '+i.chapter.trim()+' Part '+i.part.trim()+' – ':'';

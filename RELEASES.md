@@ -52,3 +52,11 @@ Official API responses and personal creative drafts remain separate. UI does not
 - Browser model now retries once after a malformed/rejected response, with a reason-specific correction prompt.
 - Accepts natural variations of the focus phrase and removes hashtags from titles, while retaining unrelated-topic, duplicate-title and unsupported-number checks. These checks are heuristic, not factual verification.
 - Use a short focus keyword (e.g. GTA 6) and a specific actual scene. No credential/configuration or storage migration.
+
+## V3.0.2 — AI recovery and diagnostics
+- Replaces all-or-nothing validation in the AI Studio with per-field recovery. Scene-based title variants do not have to repeat the focus keyword.
+- Retries only missing fields (or missing title slots) using unconstrained generation; accepts JSON or clearly labeled plain text on retry.
+- Preserves accepted AI fields, fills missing fields with explicitly labeled templates, and displays field-level provenance.
+- Expand Generation details to inspect actual model text, model ID, finish reason, and validation notes. Copy diagnostics deliberately after reviewing them; nothing is sent automatically.
+- Corrects fallback scene selection when a pasted title ends in its own focus keyword (e.g. the tiger attack example).
+- No OAuth, API key, cache, or dependency changes. Local models can still produce incorrect content, and heuristic validation does not prove factual accuracy.
