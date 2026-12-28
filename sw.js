@@ -1,6 +1,6 @@
 
-const CACHE='ytseo-shell-79f6189c766a';
-const FILES=[new URL('./',self.registration.scope).href,new URL('index.html',self.registration.scope).href,new URL('manifest.webmanifest',self.registration.scope).href,new URL('icon.svg',self.registration.scope).href,new URL('icon-192.png',self.registration.scope).href,new URL('icon-512.png',self.registration.scope).href,...["/ytSEO/assets/index-CW0rZl4l.js","/ytSEO/assets/index-CvysCnFr.css"].map(p=>new URL(p,self.location.origin).href)];
+const CACHE='ytseo-shell-b55a0546235c';
+const FILES=[new URL('./',self.registration.scope).href,new URL('index.html',self.registration.scope).href,new URL('manifest.webmanifest',self.registration.scope).href,new URL('icon.svg',self.registration.scope).href,new URL('icon-192.png',self.registration.scope).href,new URL('icon-512.png',self.registration.scope).href,...["/ytSEO/assets/index-DZXEnpoa.js","/ytSEO/assets/index-UVfbBuuh.css"].map(p=>new URL(p,self.location.origin).href)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ytseo-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
