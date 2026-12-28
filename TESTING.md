@@ -28,3 +28,8 @@
 # V3.0.2 AI recovery
 - 57/57 unit tests pass, including 7 new mocked-inference tests: exact tiger-attack screenshot input, duplicate title recovery, partial provenance, JSON fences and comma-separated fields, grammar failure, labeled plaintext retry, and preserving the scene in the fallback.
 - TypeScript / Vite build tested; live WebGPU inference on the user's Mac remains unverified. Browser executable unavailable in this environment, so V3.0.2 browser smoke was not rerun.
+
+# V3.0.3 SEO alignment
+- 63/63 unit tests passed, including six new tests for the exact screenshot (45/100 to 100/100), each title's score/transfer, length and hashtag limits, blank or impossible focus, offline template, and mocked AI pipeline.
+- Original audit criteria/weights are unchanged. The test uses actual text and actual local audit, not a mocked score.
+- TypeScript and Vite production build tested. Browser smoke/live Mac WebGPU inference not rerun in this environment.

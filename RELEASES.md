@@ -60,3 +60,12 @@ Official API responses and personal creative drafts remain separate. UI does not
 - Expand Generation details to inspect actual model text, model ID, finish reason, and validation notes. Copy diagnostics deliberately after reviewing them; nothing is sent automatically.
 - Corrects fallback scene selection when a pasted title ends in its own focus keyword (e.g. the tiger attack example).
 - No OAuth, API key, cache, or dependency changes. Local models can still produce incorrect content, and heuristic validation does not prove factual accuracy.
+
+## V3.0.3 — AI and SEO checklist synchronization
+- AI prompts now request the complete focus phrase in the title, opening description, tags and hashtags without discarding useful natural variants.
+- Default-on Auto-optimize for SEO checklist applies transparent local text edits to AI and template drafts. Disable it to get the unoptimized output.
+- Preview the actual checklist score for each title option before sending it to the SEO Checker; the highest scoring option is selected automatically. Use Optimize all titles & metadata after manual edits.
+- SEO Checker has an Optimize metadata button for existing drafts. Its original scoring rules have not changed.
+- Optimization preserves the user focus phrase, existing scene and description, deduplicates tags and hashtags, and respects title, description and tag limits. Extremely long or missing focus phrases are left for user review; a 100/100 result is not promised for every draft.
+- A 100/100 score only means the local structural checklist passes, not official YouTube SEO, factual accuracy, ranking, or predicted views. Check AI claims and relevance before publishing.
+- No changes to OAuth, API credentials, local storage, external services or dependencies.
